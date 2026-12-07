@@ -1,0 +1,20 @@
+[project]
+name = "matra-ai"
+version = "0.2.1"
+description = "MATRA AI dropshipping agent team backend"
+requires-python = ">=3.11"
+dependencies = ["langgraph>=0.2.0", "langchain>=0.3.0", "langchain-openai>=0.2.0", "python-dotenv>=1.0.0", "pydantic>=2.8.0", "rich>=13.7.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+matra = "matra.cli:main"
+matra-worker = "matra.worker:main"
+
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["matra*"]
